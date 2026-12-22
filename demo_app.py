@@ -114,4 +114,42 @@ col2.metric(
 st.write(
     f"Highest illustrative demand occurs at {peak_hour}:00."
 )
+st.divider()
+
+st.header("⚡ Load Balancing Insights")
+
+if peak_demand > 120:
+    st.warning(
+        "High illustrative demand detected. "
+        "Consider shifting flexible loads to "
+        "lower-demand hours."
+    )
+else:
+    st.success(
+        "Illustrative demand is within the "
+        "selected demonstration threshold."
+    )
+
+low_demand_hour = int(
+    df.loc[
+        df["Illustrative Demand (kWh)"].idxmin(),
+        "Hour"
+    ]
+)
+
+st.metric(
+    "Lowest Demand Hour",
+    f"{low_demand_hour}:00"
+)
+
+st.info(
+    "Illustrative recommendation: Schedule "
+    "flexible electricity usage during lower-demand "
+    "hours where operationally feasible."
+)
+
+st.caption(
+    "Synthetic demonstration only — "
+    "not a real grid-control recommendation."
+)
 
