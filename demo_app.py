@@ -86,3 +86,32 @@ st.line_chart(
 st.caption(
     "URJELYT | UrjaX | Synthetic demonstration only"
 )
+st.divider()
+
+st.header("⚡ Peak Demand Analysis")
+
+peak_row = df.loc[
+    df["Illustrative Demand (kWh)"].idxmax()
+]
+
+peak_hour = int(peak_row["Hour"])
+peak_demand = float(
+    peak_row["Illustrative Demand (kWh)"]
+)
+
+col1, col2 = st.columns(2)
+
+col1.metric(
+    "Peak Demand Hour",
+    f"{peak_hour}:00"
+)
+
+col2.metric(
+    "Maximum Illustrative Demand",
+    f"{peak_demand:.2f} kWh"
+)
+
+st.write(
+    f"Highest illustrative demand occurs at {peak_hour}:00."
+)
+
