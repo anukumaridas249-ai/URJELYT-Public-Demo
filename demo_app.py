@@ -152,4 +152,31 @@ st.caption(
     "Synthetic demonstration only — "
     "not a real grid-control recommendation."
 )
+st.divider()
+
+st.header("👥 About Team UrjaX")
+
+st.subheader("Project: URJELYT")
+
+st.write("""
+URJELYT is an AI-powered energy demand forecasting
+project developed by Team UrjaX.
+
+Our mission is to support smarter electricity demand
+planning and improved grid balancing through
+data-driven insights.
+""")
+
+st.markdown("### Our Project Goals")
+
+st.markdown("""
+- Forecast electricity demand patterns.
+- Identify peak and low-demand periods.
+- Support better load-balancing decisions.
+- Explore AI applications in power systems.
+""")
+
+st.info(
+    "Team UrjaX | Odisha Energy Innovation Hackathon 2027"
+)
 
