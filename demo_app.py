@@ -179,4 +179,33 @@ st.markdown("""
 st.info(
     "Team UrjaX | Odisha Energy Innovation Hackathon 2027"
 )
+st.divider()
+
+st.header("📊 Project Performance & Impact")
+
+st.write(
+    "This section presents illustrative project objectives, "
+    "not measured model performance."
+)
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Forecasting", "AI-Based")
+col2.metric("Time Interval", "15 Minutes")
+col3.metric("Application", "Grid Balancing")
+
+st.subheader("Expected Project Impact")
+
+st.markdown("""
+- Better understanding of electricity demand patterns.
+- Early identification of peak-demand periods.
+- Improved support for grid-planning decisions.
+- Exploration of data-driven energy management.
+""")
+
+st.warning(
+    "No actual forecasting accuracy or operational impact "
+    "is claimed in this synthetic public demonstration."
+)
+
 
