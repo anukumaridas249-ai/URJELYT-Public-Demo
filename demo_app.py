@@ -1,0 +1,67 @@
+
+import streamlit as st
+import pandas as pd
+import numpy as np
+
+st.set_page_config(
+    page_title="URJELYT | UrjaX",
+    page_icon="⚡",
+    layout="wide"
+)
+
+st.title("⚡ URJELYT")
+st.subheader("AI-Powered Energy Demand Forecasting")
+st.write("Team: UrjaX")
+
+st.warning(
+    "DEMO MODE: This dashboard uses synthetic illustrative "
+    "data. It is not connected to the official hackathon "
+    "dataset or trained forecasting model."
+)
+
+st.divider()
+
+st.header("Illustrative Energy Demand Dashboard")
+
+hour = st.slider(
+    "Select hour",
+    min_value=0,
+    max_value=23,
+    value=12
+)
+
+# Synthetic example data only
+hours = np.arange(24)
+
+demand = (
+    100
+    + 25 * np.sin((hours - 6) * np.pi / 12)
+    + 10 * np.sin(hours * np.pi / 6)
+)
+
+df = pd.DataFrame({
+    "Hour": hours,
+    "Illustrative Demand (kWh)": demand
+})
+
+selected_demand = float(df.loc[
+    df["Hour"] == hour,
+    "Illustrative Demand (kWh)"
+].iloc[0])
+
+col1, col2 = st.columns(2)
+
+col1.metric("Selected Hour", f"{hour}:00")
+col2.metric(
+    "Illustrative Demand",
+    f"{selected_demand:.2f} kWh"
+)
+
+st.subheader("Illustrative 24-Hour Demand Profile")
+st.line_chart(
+    df.set_index("Hour")
+)
+
+st.caption(
+    "URJELYT | UrjaX | Synthetic demonstration only"
+)
