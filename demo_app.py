@@ -12,6 +12,27 @@ st.set_page_config(
 st.title("⚡ URJELYT")
 st.subheader("AI-Powered Energy Demand Forecasting")
 st.write("Team: UrjaX")
+st.divider()
+
+st.header("🚀 Project Overview")
+
+st.write("""
+URJELYT is an AI-powered energy demand forecasting
+solution developed by Team UrjaX.
+
+Our objective is to support better electricity demand
+planning and grid balancing through data-driven
+forecasting.
+
+The system aims to help utilities understand demand
+patterns and improve operational planning.
+""")
+
+st.info(
+    "This is a public demonstration using synthetic "
+    "illustrative data. It is not connected to the "
+    "official hackathon dataset or trained model."
+)
 
 st.warning(
     "DEMO MODE: This dashboard uses synthetic illustrative "
